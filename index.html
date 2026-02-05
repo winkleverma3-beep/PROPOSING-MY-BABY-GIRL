@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Heeru 💖</title>
+
+<!-- Premium Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow:hidden;
+    font-family:'Poppins', sans-serif;
+}
+
+/* Falling hearts */
+.heart{
+    position:fixed;
+    top:-10px;
+    color:rgba(255,255,255,0.85);
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(110vh);opacity:0;}
+}
+
+/* Proposal card */
+.card{
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 30px 70px rgba(0,0,0,0.35);
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    animation:pop 1s ease;
+}
+@keyframes pop{
+    from{transform:translate(-50%,-50%) scale(0.85);opacity:0;}
+    to{transform:translate(-50%,-50%) scale(1);opacity:1;}
+}
+
+.card h1{
+    font-family:'Playfair Display', serif;
+    color:#ff4d6d;
+    font-size:32px;
+    margin-bottom:25px;
+}
+
+/* Buttons */
+button{
+    padding:15px 34px;
+    font-size:18px;
+    border:none;
+    border-radius:16px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+#yes:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 25px rgba(255,77,109,0.8);
+}
+#no{
+    background:#ddd;
+    position:absolute;
+}
+
+/* FINAL PAGE LAYOUT */
+.final{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:40px 60px;
+    animation:fade 1s ease;
+}
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Side image columns */
+.side{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+.side img{
+    width:150px;
+    height:190px;
+    object-fit:cover;
+    border-radius:22px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.35);
+    animation:float 3.5s ease-in-out infinite;
+}
+
+.side img:nth-child(2){animation-delay:0.6s;}
+.side img:nth-child(3){animation-delay:1.2s;}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+/* Center content */
+.center{
+    text-align:center;
+    color:white;
+    max-width:420px;
+}
+
+.center h1{
+    font-family:'Playfair Display', serif;
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.center p{
+    font-size:18px;
+    opacity:0.95;
+}
+
+.center h2{
+    font-family:'Playfair Display', serif;
+    margin-top:18px;
+    font-size:24px;
+}
+
+video{
+    margin-top:22px;
+    border-radius:22px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.45);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Heeru 💖<br>Will you be my Valentine for life? 💍</h1>
+    <button id="yes">YES 💕</button>
+    <button id="no">NO 💔</button>
+</div>
+
+<script>
+/* Hearts generator */
+function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=16+Math.random()*22+"px";
+    h.style.animationDuration=3+Math.random()*5+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+}
+setInterval(createHeart,300);
+
+/* YES click */
+document.getElementById("yes").onclick=function(){
+    document.body.innerHTML=`
+    <div class="final">
+
+        <div class="side">
+            <img src="pic1.jpg">
+            <img src="pic2.jpg">
+            <img src="pic3.jpg">
+        </div>
+
+        <div class="center">
+            <h1>YAYYYY HEERU 💖</h1>
+            <p>You are my today, my tomorrow & my forever ❤️</p>
+
+            <video width="320" autoplay muted loop controls>
+                <source src="cute.mp4" type="video/mp4">
+            </video>
+
+            <h2>I choose you. Every lifetime 🌍💞</h2>
+        </div>
+
+        <div class="side">
+            <img src="pic4.jpg">
+            <img src="pic5.jpg">
+            <img src="pic6.jpg">
+        </div>
+
+    </div>`;
+};
+
+/* NO button escape */
+const noBtn=document.getElementById("no");
+noBtn.onmouseover=function(){
+    noBtn.style.left=Math.random()*260+"px";
+    noBtn.style.top=Math.random()*220+"px";
+};
+</script>
+
+</body>
+</html>
